@@ -1,6 +1,35 @@
 ﻿using NodaTime;
-/// 3 Beispiel
 
+///einfaches beispiel wie NodaTime funktioniert
+///
+// Erstelle ein LocalDateTime-Objekt für den 1. Januar 2023 um 12:00 Uhr
+LocalDateTime localDateTime = new LocalDateTime(2023, 1, 1, 12, 0);
+// Alternativ: Erzeuge ein LocalDateTime aus der aktuellen Systemzeit
+localDateTime = LocalDateTime.FromDateTime(DateTime.Now);
+
+// Definiere eine Zeitzone: In diesem Fall 'Europe/Berlin'
+DateTimeZone berlinZone = DateTimeZoneProviders.Tzdb["Europe/Berlin"];
+
+// Wandle LocalDateTime in ein ZonedDateTime um
+ZonedDateTime zonedDateTime = localDateTime.InZoneStrictly(berlinZone);
+
+// Ausgabe des ZonedDateTime
+Console.WriteLine($"ZonedDateTime in Berlin: {zonedDateTime}");
+
+// Wandle in eine andere Zeitzone um, z.B. 'America/New_York'
+DateTimeZone newYorkZone = DateTimeZoneProviders.Tzdb["America/New_York"];
+ZonedDateTime newYorkZonedDateTime = zonedDateTime.WithZone(newYorkZone);
+
+// Ausgabe des umgewandelten ZonedDateTime
+Console.WriteLine($"ZonedDateTime in New York: {newYorkZonedDateTime}");
+
+// Berechne die Differenz zwischen den beiden Zeiten
+var offsetDiff = zonedDateTime.Offset - newYorkZonedDateTime.Offset;
+Console.WriteLine($"Offset-Differenz: {offsetDiff}");
+Console.WriteLine();
+
+
+/// 3 Beispiel für die Verwendung von NodaTime
 /// Zeitzonen
 Console.WriteLine("Lokale Zeit – aber welche genau?");
 var dateTimeNow = DateTime.Now;
@@ -49,10 +78,12 @@ Console.WriteLine(meeting);
 LocalDate localDate = new LocalDate(2026, 1, 1);
 // Nur Zeit
 LocalTime localTimeOnly = new LocalTime(12, 0);
-LocalDateTime localDateTime = localDate + localTimeOnly;
+localDateTime = localDate + localTimeOnly;
 // Explizit in Zeitzone
-ZonedDateTime zonedDateTime = nodaTimezone.AtStrictly(localDateTime);
+zonedDateTime = nodaTimezone.AtStrictly(localDateTime);
 Console.WriteLine(zonedDateTime);
 Console.WriteLine(localDateTime);
+
+
 
 
